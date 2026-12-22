@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: voicebudget-postgres
+    environment:
+      POSTGRES_DB: voicebudget
+      POSTGRES_USER: voicebudget
+      POSTGRES_PASSWORD: voicebudget
+    ports:
+      - "5432:5432"
+    volumes:
+      - voicebudget-data:/var/lib/postgresql/data
+
+volumes:
+  voicebudget-data:
